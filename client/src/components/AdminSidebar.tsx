@@ -13,19 +13,19 @@ export default function AdminSidebar() {
   ];
 
   return (
-    <div className="w-64 bg-gray-900 min-h-screen text-white flex-shrink-0 hidden md:block">
-      <div className="p-6">
-        <h2 className="text-2xl font-bold">Admin Panel</h2>
+    <div className="sidebar">
+      <div className="sidebar-header">
+        Admin Panel
       </div>
-      <nav className="mt-6">
+      <nav className="sidebar-nav">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = location === item.href;
           return (
             <Link key={item.href} href={item.href}>
-              <div className={`flex items-center px-6 py-4 cursor-pointer transition-colors ${isActive ? 'bg-primary text-primary-foreground' : 'text-gray-300 hover:bg-gray-800'}`}>
-                <Icon className="h-5 w-5 mr-3" />
-                <span className="font-medium">{item.label}</span>
+              <div className={`sidebar-link ${isActive ? 'active' : ''}`}>
+                <Icon size={20} />
+                <span>{item.label}</span>
               </div>
             </Link>
           );

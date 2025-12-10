@@ -1,14 +1,7 @@
 import { useState } from "react";
 import AdminLayout from "@/components/AdminLayout";
 import { useAppContext } from "@/context/AppContext";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Trash2 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 
 // Import stock images
 import client1 from "@assets/generated_images/professional_businessman_portrait.png";
@@ -17,7 +10,6 @@ import client3 from "@assets/generated_images/senior_executive_portrait.png";
 
 export default function ManageClients() {
   const { clients, addClient, deleteClient } = useAppContext();
-  const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
   const [newClient, setNewClient] = useState({
     name: "",
@@ -31,58 +23,63 @@ export default function ManageClients() {
     addClient(newClient);
     setIsOpen(false);
     setNewClient({ name: "", designation: "", description: "", image: client1 });
-    toast({ title: "Client Added", description: "The client has been added successfully." });
+    alert("The client has been added successfully.");
   };
 
    const handleDelete = (id: number) => {
     if (confirm("Are you sure you want to delete this client?")) {
         deleteClient(id);
-        toast({ title: "Client Deleted", description: "Client has been removed." });
+        alert("Client has been removed.");
     }
   }
 
   return (
     <AdminLayout>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Manage Clients</h1>
-        <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger asChild>
-            <Button>+ Add Client</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Add New Client</DialogTitle>
-            </DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Name</label>
-                <Input 
+      <div className="admin-header">
+        <h1 style={{ margin: 0 }}>Manage Clients</h1>
+        <button className="btn btn-primary" onClick={() => setIsOpen(true)}>+ Add Client</button>
+      </div>
+
+      {isOpen && (
+        <div className="modal-overlay" onClick={(e) => { if(e.target === e.currentTarget) setIsOpen(false) }}>
+          <div className="modal-content">
+            <div className="modal-header">
+              <h2 style={{ margin: 0 }}>Add New Client</h2>
+              <button onClick={() => setIsOpen(false)} style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: '20px' }}>&times;</button>
+            </div>
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label className="form-label">Name</label>
+                <input 
+                  className="input-field"
                   value={newClient.name} 
                   onChange={(e) => setNewClient({...newClient, name: e.target.value})}
                   required 
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Designation</label>
-                <Input 
+              <div className="form-group">
+                <label className="form-label">Designation</label>
+                <input 
+                  className="input-field"
                   value={newClient.designation} 
                   onChange={(e) => setNewClient({...newClient, designation: e.target.value})}
                   placeholder="e.g. CEO, TechCorp"
                   required 
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Testimonial / Description</label>
-                <Textarea 
+              <div className="form-group">
+                <label className="form-label">Testimonial</label>
+                <textarea 
+                  className="textarea-field"
                   value={newClient.description} 
                   onChange={(e) => setNewClient({...newClient, description: e.target.value})}
                   required 
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Select Image Style</label>
+              <div className="form-group">
+                <label className="form-label">Select Image Style</label>
                 <select 
-                    className="w-full border rounded-md p-2"
+                    className="select-field"
                     onChange={(e) => setNewClient({...newClient, image: e.target.value})}
                     value={newClient.image}
                 >
@@ -91,47 +88,42 @@ export default function ManageClients() {
                     <option value={client3}>Senior Executive</option>
                 </select>
               </div>
-              <Button type="submit" className="w-full">Add Client</Button>
+              <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>Add Client</button>
             </form>
-          </DialogContent>
-        </Dialog>
-      </div>
+          </div>
+        </div>
+      )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Current Clients</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Image</TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Designation</TableHead>
-                <TableHead>Testimonial</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {clients.map((client) => (
-                <TableRow key={client.id}>
-                  <TableCell>
-                    <img src={client.image} alt={client.name} className="w-12 h-12 object-cover rounded-full" />
-                  </TableCell>
-                  <TableCell className="font-medium">{client.name}</TableCell>
-                  <TableCell>{client.designation}</TableCell>
-                  <TableCell className="max-w-xs truncate" title={client.description}>{client.description}</TableCell>
-                   <TableCell className="text-right">
-                    <Button variant="ghost" size="icon" onClick={() => handleDelete(client.id)}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+      <div className="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Designation</th>
+              <th>Testimonial</th>
+              <th style={{ textAlign: 'right' }}>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {clients.map((client) => (
+              <tr key={client.id}>
+                <td>
+                  <img src={client.image} alt={client.name} style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '50%' }} />
+                </td>
+                <td style={{ fontWeight: '500' }}>{client.name}</td>
+                <td>{client.designation}</td>
+                <td style={{ maxWidth: '300px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{client.description}</td>
+                <td style={{ textAlign: 'right' }}>
+                  <button onClick={() => handleDelete(client.id)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#ef4444' }}>
+                      <Trash2 size={18} />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </AdminLayout>
   );
 }

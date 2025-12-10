@@ -1,48 +1,41 @@
 import AdminLayout from "@/components/AdminLayout";
 import { useAppContext } from "@/context/AppContext";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function ViewContacts() {
   const { messages } = useAppContext();
 
   return (
     <AdminLayout>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Contact Messages</h1>
+      <div className="admin-header">
+        <h1 style={{ margin: 0 }}>Contact Messages</h1>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Received Messages</CardTitle>
-        </CardHeader>
-        <CardContent>
+      <div className="table-container">
           {messages.length === 0 ? (
-            <p className="text-gray-500">No messages received yet.</p>
+            <div style={{ padding: '20px', textAlign: 'center', color: '#666' }}>No messages received yet.</div>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Full Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Mobile</TableHead>
-                  <TableHead>City</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <table>
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Mobile</th>
+                  <th>City</th>
+                </tr>
+              </thead>
+              <tbody>
                 {messages.map((msg) => (
-                  <TableRow key={msg.id}>
-                    <TableCell className="font-medium">{msg.fullName}</TableCell>
-                    <TableCell>{msg.email}</TableCell>
-                    <TableCell>{msg.mobile}</TableCell>
-                    <TableCell>{msg.city}</TableCell>
-                  </TableRow>
+                  <tr key={msg.id}>
+                    <td style={{ fontWeight: '500' }}>{msg.fullName}</td>
+                    <td>{msg.email}</td>
+                    <td>{msg.mobile}</td>
+                    <td>{msg.city}</td>
+                  </tr>
                 ))}
-              </TableBody>
-            </Table>
+              </tbody>
+            </table>
           )}
-        </CardContent>
-      </Card>
+      </div>
     </AdminLayout>
   );
 }

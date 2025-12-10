@@ -2,17 +2,10 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useAppContext } from "@/context/AppContext";
-import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 
 export default function Home() {
   const { projects, clients, addMessage, addSubscriber } = useAppContext();
-  const { toast } = useToast();
 
-  // Form States
   const [contactForm, setContactForm] = useState({
     fullName: "",
     email: "",
@@ -24,11 +17,11 @@ export default function Home() {
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactForm.fullName || !contactForm.email) {
-      toast({ title: "Error", description: "Please fill in all required fields", variant: "destructive" });
+      alert("Please fill in all required fields");
       return;
     }
     addMessage(contactForm);
-    toast({ title: "Success", description: "Message sent successfully!" });
+    alert("Message sent successfully!");
     setContactForm({ fullName: "", email: "", mobile: "", city: "" });
   };
 
@@ -36,113 +29,103 @@ export default function Home() {
     e.preventDefault();
     if (!newsletterEmail) return;
     addSubscriber(newsletterEmail);
-    toast({ title: "Subscribed!", description: "You have been added to our newsletter." });
+    alert("You have been added to our newsletter.");
     setNewsletterEmail("");
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="page-wrapper">
       <Navbar />
 
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">Building Dreams into Reality</h1>
-          <p className="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto">
+      <section className="hero">
+        <div className="container">
+          <h1>Building Dreams into Reality</h1>
+          <p>
             We are a full-stack development agency committed to delivering excellence in every project.
           </p>
-          <Button size="lg" variant="secondary" asChild>
-            <a href="#contact">Get in Touch</a>
-          </Button>
+          <a href="#contact" className="btn btn-primary" style={{ backgroundColor: 'white', color: '#2563eb' }}>
+            Get in Touch
+          </a>
         </div>
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900">Our Projects</h2>
-            <p className="mt-4 text-gray-600">Check out some of our recent work</p>
+      <section id="projects" className="p-20" style={{ backgroundColor: '#f9fafb' }}>
+        <div className="container">
+          <div className="section-title">
+            <h2>Our Projects</h2>
+            <p>Check out some of our recent work</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-3">
             {projects.map((project) => (
-              <Card key={project.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                <div className="h-48 overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.name} 
-                    className="w-full h-full object-cover transition-transform hover:scale-105 duration-300"
-                  />
+              <div key={project.id} className="card">
+                <img 
+                  src={project.image} 
+                  alt={project.name} 
+                  className="card-img"
+                />
+                <div className="card-content">
+                  <h3>{project.name}</h3>
+                  <p>{project.description}</p>
+                  <button className="btn btn-primary" style={{ marginTop: '10px', width: '100%', opacity: 0.7, cursor: 'not-allowed' }}>Read More</button>
                 </div>
-                <CardHeader>
-                  <CardTitle>{project.name}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 line-clamp-3">{project.description}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button variant="outline" className="w-full cursor-not-allowed opacity-70">Read More</Button>
-                </CardFooter>
-              </Card>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Happy Clients Section */}
-      <section id="clients" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900">Happy Clients</h2>
-            <p className="mt-4 text-gray-600">What our partners say about us</p>
+      <section id="clients" className="p-20">
+        <div className="container">
+          <div className="section-title">
+            <h2>Happy Clients</h2>
+            <p>What our partners say about us</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-3">
             {clients.map((client) => (
-              <Card key={client.id} className="text-center border-none shadow-none bg-transparent">
-                <CardContent className="pt-6">
-                  <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-primary/10">
-                    <img 
-                      src={client.image} 
-                      alt={client.name} 
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <p className="text-gray-600 italic mb-6">"{client.description}"</p>
-                  <h4 className="font-bold text-lg text-gray-900">{client.name}</h4>
-                  <p className="text-primary text-sm">{client.designation}</p>
-                </CardContent>
-              </Card>
+              <div key={client.id} className="client-card">
+                <img 
+                  src={client.image} 
+                  alt={client.name} 
+                  className="client-img"
+                />
+                <p style={{ fontStyle: 'italic', marginBottom: '15px' }}>"{client.description}"</p>
+                <h4 style={{ fontWeight: 'bold', margin: '0 0 5px' }}>{client.name}</h4>
+                <p style={{ color: '#2563eb', margin: 0 }}>{client.designation}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Contact Form Section */}
-      <section id="contact" className="py-20 bg-gray-50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Card>
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl">Contact Us</CardTitle>
-              <CardDescription>We'd love to hear from you. Send us a message!</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleContactSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label htmlFor="fullName" className="text-sm font-medium">Full Name</label>
-                    <Input 
-                      id="fullName" 
+      <section id="contact" className="p-20" style={{ backgroundColor: '#f9fafb' }}>
+        <div className="container" style={{ maxWidth: '800px' }}>
+          <div className="card">
+            <div className="card-content">
+              <div className="text-center mb-20">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you. Send us a message!</p>
+              </div>
+              <form onSubmit={handleContactSubmit}>
+                <div className="grid grid-2">
+                  <div className="form-group">
+                    <label className="form-label">Full Name</label>
+                    <input 
+                      className="input-field"
                       placeholder="John Doe" 
                       value={contactForm.fullName}
                       onChange={(e) => setContactForm({...contactForm, fullName: e.target.value})}
                       required
                     />
                   </div>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium">Email Address</label>
-                    <Input 
-                      id="email" 
+                  <div className="form-group">
+                    <label className="form-label">Email Address</label>
+                    <input 
                       type="email" 
+                      className="input-field"
                       placeholder="john@example.com"
                       value={contactForm.email}
                       onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
@@ -150,48 +133,49 @@ export default function Home() {
                     />
                   </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label htmlFor="mobile" className="text-sm font-medium">Mobile Number</label>
-                    <Input 
-                      id="mobile" 
+                <div className="grid grid-2">
+                  <div className="form-group">
+                    <label className="form-label">Mobile Number</label>
+                    <input 
+                      className="input-field"
                       placeholder="+1 234 567 890"
                       value={contactForm.mobile}
                       onChange={(e) => setContactForm({...contactForm, mobile: e.target.value})}
                     />
                   </div>
-                  <div className="space-y-2">
-                    <label htmlFor="city" className="text-sm font-medium">City</label>
-                    <Input 
-                      id="city" 
+                  <div className="form-group">
+                    <label className="form-label">City</label>
+                    <input 
+                      className="input-field"
                       placeholder="New York"
                       value={contactForm.city}
                       onChange={(e) => setContactForm({...contactForm, city: e.target.value})}
                     />
                   </div>
                 </div>
-                <Button type="submit" className="w-full">Submit Message</Button>
+                <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '20px' }}>Submit Message</button>
               </form>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Newsletter Section */}
-      <section className="py-20 bg-primary text-primary-foreground">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">Subscribe to our Newsletter</h2>
-          <p className="mb-8 opacity-90">Stay updated with our latest news and offers.</p>
-          <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-            <Input 
+      <section className="p-20" style={{ backgroundColor: '#2563eb', color: 'white', textAlign: 'center' }}>
+        <div className="container" style={{ maxWidth: '600px' }}>
+          <h2 style={{ marginBottom: '10px' }}>Subscribe to our Newsletter</h2>
+          <p style={{ marginBottom: '30px', opacity: 0.9 }}>Stay updated with our latest news and offers.</p>
+          <form onSubmit={handleNewsletterSubmit} style={{ display: 'flex', gap: '10px' }}>
+            <input 
               type="email" 
               placeholder="Enter your email" 
-              className="bg-white text-gray-900 border-none"
+              className="input-field"
+              style={{ border: 'none' }}
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
               required
             />
-            <Button type="submit" variant="secondary">Subscribe</Button>
+            <button type="submit" className="btn" style={{ color: '#2563eb', whiteSpace: 'nowrap' }}>Subscribe</button>
           </form>
         </div>
       </section>

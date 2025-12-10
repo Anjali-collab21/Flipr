@@ -1,48 +1,48 @@
 import AdminLayout from "@/components/AdminLayout";
 import { useAppContext } from "@/context/AppContext";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function ViewSubscribers() {
   const { subscribers } = useAppContext();
 
   return (
     <AdminLayout>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Subscribers</h1>
+      <div className="admin-header">
+        <h1 style={{ margin: 0 }}>Subscribers</h1>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Newsletter Subscribers List</CardTitle>
-        </CardHeader>
-        <CardContent>
+      <div className="table-container">
           {subscribers.length === 0 ? (
-            <p className="text-gray-500">No subscribers yet.</p>
+            <div style={{ padding: '20px', textAlign: 'center', color: '#666' }}>No subscribers yet.</div>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Email Address</TableHead>
-                  <TableHead className="w-[100px]">Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <table>
+              <thead>
+                <tr>
+                  <th>Email Address</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
                 {subscribers.map((email, index) => (
-                  <TableRow key={index}>
-                    <TableCell>{email}</TableCell>
-                    <TableCell>
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                  <tr key={index}>
+                    <td>{email}</td>
+                    <td>
+                      <span style={{ 
+                        padding: '4px 8px', 
+                        borderRadius: '12px', 
+                        backgroundColor: '#d1fae5', 
+                        color: '#065f46',
+                        fontSize: '12px',
+                        fontWeight: 'bold'
+                      }}>
                         Active
                       </span>
-                    </TableCell>
-                  </TableRow>
+                    </td>
+                  </tr>
                 ))}
-              </TableBody>
-            </Table>
+              </tbody>
+            </table>
           )}
-        </CardContent>
-      </Card>
+      </div>
     </AdminLayout>
   );
 }
