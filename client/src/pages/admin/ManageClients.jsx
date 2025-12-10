@@ -1,7 +1,6 @@
 import { useState } from "react";
 import AdminLayout from "@/components/AdminLayout";
 import { useAppContext } from "@/context/AppContext";
-import { Trash2 } from "lucide-react";
 
 // Import stock images
 import client1 from "@assets/generated_images/professional_businessman_portrait.png";
@@ -115,8 +114,8 @@ export default function ManageClients() {
                 <td>{client.designation}</td>
                 <td style={{ maxWidth: '300px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{client.description}</td>
                 <td style={{ textAlign: 'right' }}>
-                  <button onClick={() => handleDelete(client.id)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#ef4444' }}>
-                      <Trash2 size={18} />
+                  <button onClick={() => handleDelete(client.id)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#ef4444', fontSize: '18px' }}>
+                      🗑️
                   </button>
                 </td>
               </tr>

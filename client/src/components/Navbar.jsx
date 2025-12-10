@@ -1,5 +1,4 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 export default function Navbar() {
@@ -40,8 +39,8 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center" style={{ display: 'none' }}> 
-            <button onClick={() => setIsOpen(!isOpen)}>
-              {isOpen ? <X /> : <Menu />}
+            <button onClick={() => setIsOpen(!isOpen)} style={{fontSize: '24px', background: 'none', border: 'none', cursor: 'pointer'}}>
+              {isOpen ? '✕' : '☰'}
             </button>
           </div>
         </div>

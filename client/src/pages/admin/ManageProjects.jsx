@@ -1,7 +1,6 @@
 import { useState } from "react";
 import AdminLayout from "@/components/AdminLayout";
 import { useAppContext } from "@/context/AppContext";
-import { Trash2 } from "lucide-react";
 
 // Import stock images
 import project1 from "@assets/generated_images/modern_skyscraper_building_project.png";
@@ -102,8 +101,8 @@ export default function ManageProjects() {
                 <td style={{ fontWeight: '500' }}>{project.name}</td>
                 <td style={{ maxWidth: '300px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{project.description}</td>
                 <td style={{ textAlign: 'right' }}>
-                  <button onClick={() => handleDelete(project.id)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#ef4444' }}>
-                      <Trash2 size={18} />
+                  <button onClick={() => handleDelete(project.id)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#ef4444', fontSize: '18px' }}>
+                      🗑️
                   </button>
                 </td>
               </tr>
