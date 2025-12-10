@@ -1,43 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from "react";
-
-// Define the types for our data
-export type Project = {
-  id: number;
-  name: string;
-  description: string;
-  image: string;
-};
-
-export type Client = {
-  id: number;
-  name: string;
-  designation: string;
-  description: string;
-  image: string;
-};
-
-export type ContactMessage = {
-  id: number;
-  fullName: string;
-  email: string;
-  mobile: string;
-  city: string;
-};
-
-type AppContextType = {
-  projects: Project[];
-  clients: Client[];
-  messages: ContactMessage[];
-  subscribers: string[];
-  addProject: (project: Omit<Project, "id">) => void;
-  addClient: (client: Omit<Client, "id">) => void;
-  addMessage: (message: Omit<ContactMessage, "id">) => void;
-  addSubscriber: (email: string) => void;
-  deleteProject: (id: number) => void;
-  deleteClient: (id: number) => void;
-};
-
-const AppContext = createContext<AppContextType | undefined>(undefined);
+import { createContext, useContext, useState } from "react";
 
 // Updated with correct generated image paths
 import project1 from "@assets/generated_images/modern_skyscraper_building_project.png";
@@ -47,7 +8,9 @@ import client1 from "@assets/generated_images/professional_businessman_portrait.
 import client2 from "@assets/generated_images/professional_businesswoman_portrait.png";
 import client3 from "@assets/generated_images/senior_executive_portrait.png";
 
-const INITIAL_PROJECTS: Project[] = [
+const AppContext = createContext(undefined);
+
+const INITIAL_PROJECTS = [
   {
     id: 1,
     name: "Skyline Tower",
@@ -68,7 +31,7 @@ const INITIAL_PROJECTS: Project[] = [
   }
 ];
 
-const INITIAL_CLIENTS: Client[] = [
+const INITIAL_CLIENTS = [
   {
     id: 1,
     name: "John Smith",
@@ -92,38 +55,38 @@ const INITIAL_CLIENTS: Client[] = [
   }
 ];
 
-export function AppProvider({ children }: { children: ReactNode }) {
-  const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS);
-  const [clients, setClients] = useState<Client[]>(INITIAL_CLIENTS);
-  const [messages, setMessages] = useState<ContactMessage[]>([]);
-  const [subscribers, setSubscribers] = useState<string[]>([]);
+export function AppProvider({ children }) {
+  const [projects, setProjects] = useState(INITIAL_PROJECTS);
+  const [clients, setClients] = useState(INITIAL_CLIENTS);
+  const [messages, setMessages] = useState([]);
+  const [subscribers, setSubscribers] = useState([]);
 
-  const addProject = (project: Omit<Project, "id">) => {
+  const addProject = (project) => {
     const newProject = { ...project, id: Date.now() };
     setProjects([...projects, newProject]);
   };
 
-  const addClient = (client: Omit<Client, "id">) => {
+  const addClient = (client) => {
     const newClient = { ...client, id: Date.now() };
     setClients([...clients, newClient]);
   };
 
-  const addMessage = (message: Omit<ContactMessage, "id">) => {
+  const addMessage = (message) => {
     const newMessage = { ...message, id: Date.now() };
     setMessages([...messages, newMessage]);
   };
 
-  const addSubscriber = (email: string) => {
+  const addSubscriber = (email) => {
     if (!subscribers.includes(email)) {
       setSubscribers([...subscribers, email]);
     }
   };
 
-  const deleteProject = (id: number) => {
+  const deleteProject = (id) => {
     setProjects(projects.filter(p => p.id !== id));
   };
 
-  const deleteClient = (id: number) => {
+  const deleteClient = (id) => {
     setClients(clients.filter(c => c.id !== id));
   };
 

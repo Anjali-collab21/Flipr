@@ -18,7 +18,7 @@ export default function ManageClients() {
     image: client1
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     addClient(newClient);
     setIsOpen(false);
@@ -26,7 +26,7 @@ export default function ManageClients() {
     alert("The client has been added successfully.");
   };
 
-   const handleDelete = (id: number) => {
+   const handleDelete = (id) => {
     if (confirm("Are you sure you want to delete this client?")) {
         deleteClient(id);
         alert("Client has been removed.");

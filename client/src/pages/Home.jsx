@@ -14,7 +14,7 @@ export default function Home() {
   });
   const [newsletterEmail, setNewsletterEmail] = useState("");
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = (e) => {
     e.preventDefault();
     if (!contactForm.fullName || !contactForm.email) {
       alert("Please fill in all required fields");
@@ -25,7 +25,7 @@ export default function Home() {
     setContactForm({ fullName: "", email: "", mobile: "", city: "" });
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = (e) => {
     e.preventDefault();
     if (!newsletterEmail) return;
     addSubscriber(newsletterEmail);

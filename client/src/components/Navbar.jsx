@@ -18,8 +18,6 @@ export default function Navbar() {
 
           {/* Desktop Menu */}
           <div className="nav-links" style={{ display: isOpen ? 'flex' : undefined }}>
-             {/* Note: In a real CSS implementation, we'd use media queries for mobile menu toggle. 
-                 For this prototype with vanilla CSS, keeping it simple. */}
             {!isAdmin ? (
               <>
                 <a href="#projects" className="nav-link">Projects</a>
@@ -42,7 +40,6 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center" style={{ display: 'none' }}> 
-            {/* Hidden on desktop usually, controlled by CSS media queries in real responsive site */}
             <button onClick={() => setIsOpen(!isOpen)}>
               {isOpen ? <X /> : <Menu />}
             </button>

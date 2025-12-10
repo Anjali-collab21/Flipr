@@ -17,7 +17,7 @@ export default function ManageProjects() {
     image: project1 
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     addProject(newProject);
     setIsOpen(false);
@@ -25,7 +25,7 @@ export default function ManageProjects() {
     alert("The project has been added successfully.");
   };
 
-  const handleDelete = (id: number) => {
+  const handleDelete = (id) => {
     if (confirm("Are you sure you want to delete this project?")) {
         deleteProject(id);
         alert("Project has been removed.");
